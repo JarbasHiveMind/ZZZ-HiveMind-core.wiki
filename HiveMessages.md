@@ -9,7 +9,7 @@ The `message_type` defines how the message is routed. Each node may ignore speci
 The payload can be another `HiveMessage`, a Mycroft `Message`, or even binary, depending on the `message_type`.
 
 - [Message types](#message-types)
-  * [Shared_bus](#shared_bus)
+  * [Shared Bus](#shared-bus)
   * [Broadcast](#broadcast)
   * [Escalate](#escalate)
   * [Propagate](#propagate)
