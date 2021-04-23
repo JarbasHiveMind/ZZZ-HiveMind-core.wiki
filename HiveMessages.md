@@ -9,10 +9,38 @@ The `message_type` defines how the message is routed. Each node may ignore speci
 The payload can be another `HiveMessage`, a Mycroft `Message`, or even binary, depending on the `message_type`.
 
 - [Message types](#message-types)
-  * [Shared Bus](#shared-bus)
-  * [Broadcast](#broadcast)
-  * [Escalate](#escalate)
-  * [Propagate](#propagate)
+  * [Mycroft Messages](#mycroft-messages)
+      - [Bus](#bus)
+      - [Shared Bus](#shared-bus)
+  * [Transport Messages](#transport-messages)
+      - [Broadcast](#broadcast)
+      - [Escalate](#escalate)
+      - [Propagate](#propagate)
+
+## Mycroft Messages
+
+the payload of these messages is a mycroft `Message` object
+
+#### Bus
+
+
+`BUS` is single hop and flows from `slave -> master` and `master -> slave`
+
+when master receives a `BUS` message, it will check it's global `whitelist/blacklist` and slave permissions, if the slave is authorized to inject that message in the `mycroft-core` messagebus then it will be injected. Any messages from master's `mycroft-core` that are a direct response to the injected message will be forwarded back to the slave
+
+Permissions can be set per `msg_type`, `intent_type`, or `skill`
+
+![](https://raw.githubusercontent.com/JarbasHiveMind/HiveMind-core/dev/resources/bus.gif)
+
+The most common example will be injecting a user utterance and receiving the responses, here is the output from `master -> slave` to the injected utterance "tell me a joke"
+
+```
+{'msg_type': 'bus', 'payload': {'type': 'skill.converse.request', 'data': {'skill_id': 'mycroft-joke.mycroftai', 'utterances': ['tell me a joke'], 'lang': 'en-us'}, 'context': {'source': 'HiveMind', 'destination': 'tcp4:127.0.0.1:52772', 'platform': 'HiveMessageBusClientV0.0.1', 'peer': 'tcp4:127.0.0.1:52772', 'client_name': 'HiveMindV0.7'}}, 'route': [], 'node': None, 'source_peer': 'tcp4:0.0.0.0:5678'}
+{'msg_type': 'bus', 'payload': {'type': 'mycroft-joke.mycroftai:JokingIntent', 'data': {'intent_type': 'mycroft-joke.mycroftai:JokingIntent', 'mycroft_joke_mycroftaiJoke': 'joke', 'target': None, 'confidence': 0.3333333333333333, '__tags__': [{'match': 'joke', 'key': 'joke', 'start_token': 3, 'entities': [{'key': 'joke', 'match': 'joke', 'data': [['joke', 'mycroft_joke_mycroftaiJoke']], 'confidence': 1.0}], 'end_token': 3, 'from_context': False}], 'utterance': 'tell me a joke'}, 'context': {'source': 'HiveMind', 'destination': 'tcp4:127.0.0.1:52772', 'platform': 'HiveMessageBusClientV0.0.1', 'peer': 'tcp4:127.0.0.1:52772', 'client_name': 'HiveMindV0.7'}}, 'route': [], 'node': None, 'source_peer': 'tcp4:0.0.0.0:5678'}
+{'msg_type': 'bus', 'payload': {'type': 'mycroft.skill.handler.start', 'data': {'name': 'JokingSkill.handle_general_joke'}, 'context': {'source': 'HiveMind', 'destination': 'tcp4:127.0.0.1:52772', 'platform': 'HiveMessageBusClientV0.0.1', 'peer': 'tcp4:127.0.0.1:52772', 'client_name': 'HiveMindV0.7'}}, 'route': [], 'node': None, 'source_peer': 'tcp4:0.0.0.0:5678'}
+{'msg_type': 'bus', 'payload': {'type': 'speak', 'data': {'utterance': "When Chuck Norris breaks the build, you can't fix it, because there is not a single line of code left.", 'expect_response': False, 'meta': {'skill': 'JokingSkill'}}, 'context': {'source': 'HiveMind', 'destination': 'tcp4:127.0.0.1:52772', 'platform': 'HiveMessageBusClientV0.0.1', 'peer': 'tcp4:127.0.0.1:52772', 'client_name': 'HiveMindV0.7'}}, 'route': [], 'node': None, 'source_peer': 'tcp4:0.0.0.0:5678'}
+{'msg_type': 'bus', 'payload': {'type': 'mycroft.skill.handler.complete', 'data': {'name': 'JokingSkill.handle_general_joke'}, 'context': {'source': 'HiveMind', 'destination': 'tcp4:127.0.0.1:52772', 'platform': 'HiveMessageBusClientV0.0.1', 'peer': 'tcp4:127.0.0.1:52772', 'client_name': 'HiveMindV0.7'}}, 'route': [], 'node': None, 'source_peer': 'tcp4:0.0.0.0:5678'}
+```
 
 #### Shared Bus
 
@@ -24,6 +52,9 @@ in the case of terminals, messages of the type `BUS` are injected in their maste
 
 ![](https://raw.githubusercontent.com/JarbasHiveMind/HiveMind-core/dev/resources/shared_bus.gif)
 
+## Transport Messages
+
+the payload of these messages is another `HiveMessage` object
 
 #### Broadcast
 
