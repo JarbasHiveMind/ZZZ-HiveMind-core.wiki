@@ -28,7 +28,7 @@ the payload of these messages is a mycroft `Message` object
 
 when master receives a `BUS` message, it will check it's global `whitelist/blacklist` and slave permissions, if the slave is authorized to inject that message in the `mycroft-core` messagebus then it will be injected. Any messages from master's `mycroft-core` that are a direct response to the injected message will be forwarded back to the slave
 
-Permissions can be set per `msg_type`, `intent_type`, or `skill`
+Permissions can be defined as a combination of `msg_type`, `intent_type`, `skill_id`, `accessKey` and `ip_address` rules
 
 ![](https://raw.githubusercontent.com/JarbasHiveMind/HiveMind-core/dev/resources/bus.gif)
 
