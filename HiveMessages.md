@@ -48,6 +48,8 @@ The most common example will be injecting a user utterance and receiving the res
 
 the master passively monitors everything going on the slave `mycroft-core` instance's `messagebus`
 
+`SHARED_BUS` needs to be explicitly enabled in the slave device configuration, by default the `mycroft-core` bus is not shared
+
 in the case of terminals, messages of the type `BUS` are injected in their master, these will also be forwarded as `SHARED_BUS` to the next master
 
 ![](https://raw.githubusercontent.com/JarbasHiveMind/HiveMind-core/dev/resources/shared_bus.gif)
