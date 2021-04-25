@@ -11,7 +11,7 @@ _______________________________________
 # Targeting Theory
 
 
-The speech handling now checks the message context if it's the intended target for the message and will only speak in the following conditions:
+TTS checks the message context if it's the intended target for the message and will only speak in the following conditions:
 
 - Explicitly targeted i.e. the `destination` is `"audio"`
 - `destination` is set to `None`
@@ -40,7 +40,7 @@ A missing `destination` or if the `destination` is set to `None` is interpreted 
 
 - stt / cli will use `"audio"` or `"debug_cli"` as `source`
 - intent service will `.reply` to utterance message
-- all skill/intent service messages are .forward (from previous intent service `.reply`)
+- all skill/intent service messages are `.forward` (from previous intent service `.reply`)
 - cli is for debug, will print all utterances
 - audio will check if `"audio"` or `"debug_cli"` is the `destination`
 
