@@ -96,7 +96,7 @@ can we connect the android app using hivemind?
     - TODO need a flag in hivemind-core to support this (assume all messages are payloads of type "bus") per client (?)
 - step 3 :tada:
 
-Does this mean we can turn any mycroft thingy in a hivemind node?
+Does this mean we can turn any mycroft thingy in a hivemind node? almost! only a few TODOs left
 
 **the hivemind is a protocol, one AI, many devices**
 
