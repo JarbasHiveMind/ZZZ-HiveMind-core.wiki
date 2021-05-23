@@ -1,0 +1,92 @@
+# Creating a hive
+
+The hivemind can be used to build many things, theres some jargon and lots of stuff potentially going on, let's explore what it can do, and by the end hopefully you will understand what it is
+
+Since the hivemind is focused on mycroft, let's start there
+
+- step 1: install [mycroft-core](https://github.com/MycroftAI/mycroft-core) / own a [mycroft device](https://www.kickstarter.com/projects/aiforeveryone/mycroft-mark-ii-the-open-voice-assistant) / install a [project shipping mycroft](https://github.com/ChanceNCounter/awesome-mycroft-community#distributions-images-projects-shipping-mycroft)
+- step 2: run [hivemind-core](https://github.com/JarbasHiveMind/HiveMind-core/blob/dev/examples/mycroft_master.py) in that device
+- step 3: :tada:
+
+This is the gist of it, you have a voice assistant and it can do things! It has a brain of sorts
+
+I will refer to this as the *mycroft node* in the other examples
+
+Ok, we installed it but still don't know anything about the hivemind, what does it do?
+______________
+
+If you are like me and live in the terminal, wouldn't it be nice to just ask a quick question?
+
+- step 1: install the [cli terminal](https://github.com/OpenJarbas/HiveMind-cli) and [register](https://github.com/JarbasHiveMind/HiveMind-core/blob/dev/examples/add_keys.py) in the mycroft node **we will come back to this later**
+- step 2: if auto discovery is enabled in the mycroft node it will auto connect, alternatively you can specify an ip address directly
+- step 3 :tada:
+
+isnt this the same thing as the mycroft debug cli but with extra work? 
+
+No! the terminal is running in your laptop and mycroft is in a different room of the house
+
+**the hivemind connects devices** 
+______________
+
+With the hive mind we can create all kinds of thin clients that don't actually run mycroft
+
+- step 1: install the [voice satellite](https://github.com/JarbasHiveMind/HiveMind-voice-sat) or the [push to talk node](https://github.com/JarbasHiveMind/HiveMind-PTT), eg, in a [raspberry pi 0](https://github.com/JarbasHiveMind/HiveMind-PTT/blob/respeaker2mic/respeaker.mp4)
+     - NOTE: PTT is in the process of being merged into the voice satellite
+- step 2: if auto discovery is enabled in the mycroft node it will auto connect, alternatively you can specify an ip address directly
+- step 3 :tada:
+
+Now you can access the *mycroft node* anywhere in your house, get a microphone in each room!
+
+**the hivemind decentralizes mycroft-core**
+
+______________
+
+the message bus is [a privacy nightmare and should be closed from the outside world](https://github.com/Nhoya/MycroftAI-RCE), anyone can connect to it and capture every single thing going on in "mycroft's nervous system"
+
+By default the hivemind requires authentication, think of this like the token you would be given for any http api, unregistered clients can not connect to the hivemind
+
+There are plans for [command](https://github.com/JarbasHiveMind/HiveMind-core/issues/16) [line](https://github.com/JarbasHiveMind/HiveMind-core/issues/17) [utils](https://github.com/JarbasHiveMind/HiveMind-core/issues/18) for this registration process, currently you need to run python code or edit the [json_database](https://github.com/HelloChatterbox/json_database) manually
+
+NOTE: username and email are placeholders and not currently used for anything, username can be used to provide a human readable string but it does not need to be unique and can change in every connection, in the future these will be used to support keys shared across devices
+
+**the hivemind authenticates the messagebus**
+______________
+
+Why not connect to the messagebus directly like the [android passthrough app](https://github.com/MycroftAI/Mycroft-Android) does? why do we need the hivemind?
+
+- step 1: install the [android app](https://github.com/MycroftAI/Mycroft-Android)
+- step 2: get the ip address of your *mycroft node* and set the url as `ws://{ip_address}:5678` 
+- step 3: :x:
+
+When you use the android app you will notice that you get the answers from any question asked in the actual mycroft device in your phone, and that your device speaks everything you ask from the phone out loud. 
+
+this is solved by including proper metadata in the bus message.context, you can read more about how mycroft-core routes messages internally in [the wiki](https://github.com/JarbasHiveMind/HiveMind-core/wiki/(mycroft-core)-message-routing). each connected client only receives what it should, not everything
+
+**the hivemind isolates the messagebus**
+
+______________
+
+can we connect the android app using hivemind?
+
+- step 1: install the [android app](https://github.com/MycroftAI/Mycroft-Android)
+- step 2: get the ip address of your *mycroft node* and set the url as `wss://{ip_address}:5678?authorization={encoded}` 
+    - TODO this [url]() will generate the encoded url for you
+    - decoding [#](https://github.com/JarbasHiveMind/HiveMind-core/blob/dev/jarbas_hive_mind/nodes/master.py#L40) encoding [#](https://github.com/JarbasHiveMind/hivemind_websocket_client/blob/master/hivemind_bus_client/client.py#L102) encoding javascript [#](https://github.com/JarbasHiveMind/HiveMind-js/blob/master/static/js/hivemind.js#L92)
+    - TODO need a flag in hivemind-core to support this (assume all messages are payloads of type "bus") per client (?)
+- step 3 :tada:
+
+Does this mean we can turn any mycroft thingy in a hivemind node?
+
+**the hivemind is a protocol, one AI, many devices**
+
+______________
+
+I have seen many people host mycroft in the cloud in order to use the android app, but the messagebus in unencrypted and doesn't even support ssl, a common solution is to setup nginx, 
+
+hivemind supports ssl connections, and will even auto generate self signed certificates, however self signed certificates are [unsafe](https://en.wikipedia.org/wiki/Man-in-the-middle_attack)
+
+managing ssl certificates at home can get messy really fast, as part of the [registration process](https://github.com/JarbasHiveMind/HiveMind-core/blob/dev/examples/add_keys.py) you can set an optional  `crypto_key` (must be 16 chars in lenght) and the hivemind will [AES encrypt](https://github.com/JarbasHiveMind/HiveMind-core/blob/dev/jarbas_hive_mind/utils/__init__.py#L137) every payload
+
+NOTE: currently this `crypto_key` is assumed to be pre shared out of band to ensure a human in the loop, there will be [other options](https://github.com/JarbasHiveMind/poorman_handshake) coming soon
+
+**the hivemind encrypts the messagebus**
