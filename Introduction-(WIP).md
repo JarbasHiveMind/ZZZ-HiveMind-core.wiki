@@ -62,7 +62,7 @@ with ClientDatabase() as db:
 
 There are plans for [command](https://github.com/JarbasHiveMind/HiveMind-core/issues/16) [line](https://github.com/JarbasHiveMind/HiveMind-core/issues/17) [utils](https://github.com/JarbasHiveMind/HiveMind-core/issues/18) for this registration process, currently you need to run python code or edit the [json_database](https://github.com/HelloChatterbox/json_database) manually
 
-NOTE: username and email are placeholders and not currently used for anything, username can be used to provide a human readable string but it does not need to be unique and can change in every connection, in the future these will be used to support keys shared across devices
+NOTE: username and email are placeholders and not currently used for anything, username can be used to provide a human readable string but it does not need to be unique and can change in every connection, in the future these may be used to better support keys shared across devices
 
 **the hivemind authenticates the messagebus**
 
@@ -84,7 +84,7 @@ NOTE: currently this `crypto_key` is assumed to be pre shared out of band to ens
 
 ______________
 
-Why not connect to the messagebus directly like the [android passthrough app](https://github.com/MycroftAI/Mycroft-Android) does? why do we need the hivemind?
+I don't care about hackers and privacy, its all in my super safe network, Why not connect to the messagebus directly like the [android passthrough app](https://github.com/MycroftAI/Mycroft-Android) does? is the hivemind still needed?
 
 - step 1: install the [android app](https://github.com/MycroftAI/Mycroft-Android)
 - step 2: get the ip address of your *mycroft node* and set the url as `ws://{ip_address}:8181` 
