@@ -43,9 +43,9 @@ ______________
 
 the message bus is [a privacy nightmare and should be closed from the outside world](https://github.com/Nhoya/MycroftAI-RCE), anyone can connect to it and capture every single thing going on in "mycroft's nervous system" or inject new commands
 
-- step 1: get the ip address of your *mycroft node*
+- step 1: install [ovos_utils](https://github.com/OpenVoiceOS/ovos_utils) on your *mycroft node* (or get it's ip address)
 - step 2: run the [ovos_utils metrics](https://github.com/OpenVoiceOS/ovos_utils/blob/dev/examples/count_utterances.py) example with that ip address
-- step 3: :x: (spyware)
+- step 3: :question: (spyware)
 
 By default the hivemind requires authentication, think of this like the token you would be given for any http api, unregistered clients can not connect to the hivemind
 
@@ -78,6 +78,7 @@ Why not connect to the messagebus directly like the [android passthrough app](ht
 - step 1: install the [android app](https://github.com/MycroftAI/Mycroft-Android)
 - step 2: get the ip address of your *mycroft node* and set the url as `ws://{ip_address}:8181` 
 - step 3: :x: (disable the firewall in mycroft device)
+- step 4: :question: 
 
 When you use the android app you will notice that you get the answers from any question asked in the actual mycroft device in your phone, and that your device speaks everything you ask from the phone out loud. 
 
@@ -94,9 +95,21 @@ can we connect the android app using hivemind?
     - TODO this [url]() will generate the encoded url for you
     - decoding [#](https://github.com/JarbasHiveMind/HiveMind-core/blob/dev/jarbas_hive_mind/nodes/master.py#L40) encoding [#](https://github.com/JarbasHiveMind/hivemind_websocket_client/blob/master/hivemind_bus_client/client.py#L102) encoding javascript [#](https://github.com/JarbasHiveMind/HiveMind-js/blob/master/static/js/hivemind.js#L92)
     - TODO need a flag in hivemind-core to support this (assume all messages are payloads of type "bus") per client (?)
-- step 3 :tada:
+- step 3 :x: **NOT YET**!
 
-Does this mean we can turn any mycroft thingy in a hivemind node? almost! only a few TODOs left
+Does this mean we can turn any mycroft thingy in a hivemind node? we are getting there...
 
 **the hivemind is a protocol, one AI, many devices**
+______________
+
+since there is a local chat node, can we get mycroft on a server and expose it to the public?
+
+Yes! There is a catalan voice assistant built on top the hivemind, you can [test it](https://ona.assistent.cat/) and check [github](https://github.com/assistent-cat/ona)
+
+- step 1: install the [flask chatroom template](https://github.com/JarbasHiveMind/HiveMind-flask-template)
+- step 2: navigate to `http://ip_address:8081`
+- step 3 :tada:
+
+**the hivemind safely exposes mycroft to the web**
+______________
 
