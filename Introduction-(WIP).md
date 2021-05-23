@@ -41,7 +41,11 @@ Now you can access the *mycroft node* anywhere in your house, get a microphone i
 
 ______________
 
-the message bus is [a privacy nightmare and should be closed from the outside world](https://github.com/Nhoya/MycroftAI-RCE), anyone can connect to it and capture every single thing going on in "mycroft's nervous system"
+the message bus is [a privacy nightmare and should be closed from the outside world](https://github.com/Nhoya/MycroftAI-RCE), anyone can connect to it and capture every single thing going on in "mycroft's nervous system" or inject new commands
+
+- step 1: get the ip address of your *mycroft node*
+- step 2: run the [ovos_utils metrics](https://github.com/OpenVoiceOS/ovos_utils/blob/dev/examples/count_utterances.py) example with that ip address
+- step 3: :x: (spyware)
 
 By default the hivemind requires authentication, think of this like the token you would be given for any http api, unregistered clients can not connect to the hivemind
 
@@ -56,7 +60,7 @@ Why not connect to the messagebus directly like the [android passthrough app](ht
 
 - step 1: install the [android app](https://github.com/MycroftAI/Mycroft-Android)
 - step 2: get the ip address of your *mycroft node* and set the url as `ws://{ip_address}:5678` 
-- step 3: :x:
+- step 3: :x: (disable the firewall in mycroft device)
 
 When you use the android app you will notice that you get the answers from any question asked in the actual mycroft device in your phone, and that your device speaks everything you ask from the phone out loud. 
 
