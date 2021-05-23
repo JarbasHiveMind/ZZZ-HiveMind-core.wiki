@@ -16,6 +16,8 @@
   * [DeltaChat Bridge](#deltachat-bridge)
 - [Minds](#minds)
   * [NodeRed](#nodered)
+- [FakeCrofts](#fakecrofts)
+  * [DuckDuckGo](#nodered)
 - [Planned](#planned)
     + [VOIP bridge](#voip-bridge)
 
@@ -43,7 +45,12 @@
 
 ## Minds
 
+### [LocalHive](https://github.com/JarbasHiveMind/LocalHive)
 ### [NodeRed](https://github.com/OpenJarbas/HiveMind-NodeRed)
+
+## FakeCrofts
+
+### [DuckDuckGo](https://github.com/JarbasHiveMind/Fakecroft-DDG)
 
 
 ## Planned
