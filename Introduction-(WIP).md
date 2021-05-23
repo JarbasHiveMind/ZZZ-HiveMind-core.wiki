@@ -110,7 +110,7 @@ can we connect the android app using hivemind?
 
 Does this mean we can turn any mycroft thingy in a hivemind node? we are getting there...
 
-**the hivemind is a protocol, one AI, many devices**
+**the hivemind is a protocol, it integrates random stuff with mycroft**
 ______________
 
 since there is a local chat node, can we get mycroft on a server and expose it to the public?
@@ -124,3 +124,11 @@ Yes! There is a catalan voice assistant built on top the hivemind, you can [test
 **the hivemind safely exposes mycroft to the web**
 ______________
 
+If you already have an application that interacts with the messagebus how hard is it to make it use the hivemind?
+
+- step 1: replace all mycroft bus connections with [hivemind-bus-client](https://github.com/JarbasHiveMind/hivemind_websocket_client/) (python) or [HiveMindJS](https://github.com/JarbasHiveMind/HiveMind-js) (javascript)
+- step 2: hope there arent any bugs
+- step 3 :tada:
+
+**the hivemind is a set of permissively licensed libraries**
+______________
