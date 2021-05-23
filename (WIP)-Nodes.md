@@ -1,4 +1,4 @@
-WIP - different existing or planned hivemind nodes
+WIP - different existing or planned hivemind nodes, most of this does not exist yet!!!
 
 
 
