@@ -19,7 +19,7 @@ implementations:
 
 ### storage node
 
-- any node can leave a file in a storage node + associated proof
+- any node can leave a payload in a storage node + associated proof
    - optionally encrypted (recommended)
 - a proof is a text string + same string encrypted with "receiver pubkey"
 - any node can request any (encrypted) file
