@@ -15,7 +15,7 @@ ______________
 
 If you are like me and live in the terminal, wouldn't it be nice to just ask a quick question?
 
-- step 1: install the [cli terminal](https://github.com/OpenJarbas/HiveMind-cli) and [register](https://github.com/JarbasHiveMind/HiveMind-core/blob/dev/examples/add_keys.py) in the mycroft node **we will come back to this later**
+- step 1: install the [cli terminal](https://github.com/OpenJarbas/HiveMind-cli) and [register it](https://github.com/JarbasHiveMind/HiveMind-core/blob/dev/examples/add_keys.py) (**see below**) in the mycroft node 
 - step 2: if auto discovery is enabled in the mycroft node it will auto connect, alternatively you can specify an ip address directly
 - step 3 :tada:
 
@@ -46,6 +46,19 @@ the message bus is [a privacy nightmare and should be closed from the outside wo
 - step 3: :question: (spyware)
 
 By default the hivemind requires authentication, think of this like the token you would be given for any http api, unregistered clients can not connect to the hivemind
+
+This is the registration step mentioned earlier
+
+```python
+from jarbas_hive_mind.database import ClientDatabase
+
+name = "JarbasCliTerminal"
+access_key = "something that uniquely identifies the client"
+mail = "jarbasaai@mailfence.com"
+
+with ClientDatabase() as db:
+    db.add_client(name, mail, access_key)
+```
 
 There are plans for [command](https://github.com/JarbasHiveMind/HiveMind-core/issues/16) [line](https://github.com/JarbasHiveMind/HiveMind-core/issues/17) [utils](https://github.com/JarbasHiveMind/HiveMind-core/issues/18) for this registration process, currently you need to run python code or edit the [json_database](https://github.com/HelloChatterbox/json_database) manually
 
