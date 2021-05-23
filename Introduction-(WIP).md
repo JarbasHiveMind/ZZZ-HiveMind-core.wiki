@@ -59,7 +59,7 @@ ______________
 Why not connect to the messagebus directly like the [android passthrough app](https://github.com/MycroftAI/Mycroft-Android) does? why do we need the hivemind?
 
 - step 1: install the [android app](https://github.com/MycroftAI/Mycroft-Android)
-- step 2: get the ip address of your *mycroft node* and set the url as `ws://{ip_address}:5678` 
+- step 2: get the ip address of your *mycroft node* and set the url as `ws://{ip_address}:8181` 
 - step 3: :x: (disable the firewall in mycroft device)
 
 When you use the android app you will notice that you get the answers from any question asked in the actual mycroft device in your phone, and that your device speaks everything you ask from the phone out loud. 
