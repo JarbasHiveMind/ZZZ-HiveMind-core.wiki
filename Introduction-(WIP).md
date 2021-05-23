@@ -75,13 +75,24 @@ hivemind supports ssl connections, and will even auto generate self signed certi
 managing ssl certificates at home can get messy really fast, as part of the [registration process](https://github.com/JarbasHiveMind/HiveMind-core/blob/dev/examples/add_keys.py) you can set an optional  `crypto_key` (must be 16 chars in lenght) and the hivemind will [AES encrypt](https://github.com/JarbasHiveMind/HiveMind-core/blob/dev/jarbas_hive_mind/utils/__init__.py#L137) every payload. This makes ssl essentially optional
 
 - step 1: install the [local webchat](https://github.com/JarbasHiveMind/HiveMind-webchat)
-- step 2: open `http://{ip_addresst:9090` in your browser
+- step 2: open `http://{ip_address}:9090` in your browser
 - step 3: :tada:
 
 NOTE: currently this `crypto_key` is assumed to be pre shared out of band to ensure a human in the loop, there will be [other options](https://github.com/JarbasHiveMind/poorman_handshake) coming soon
 
 **the hivemind encrypts the messagebus**
 
+______________
+
+since there is a local chat node, can we get mycroft on a server and expose it to the public?
+
+Yes! There is a catalan voice assistant built on top the hivemind, you can [test it](https://ona.assistent.cat/) and check [github](https://github.com/assistent-cat/ona)
+
+- step 1: install the [flask chatroom template](https://github.com/JarbasHiveMind/HiveMind-flask-template)
+- step 2: navigate to `http://{ip_address}:8081`
+- step 3 :tada:
+
+**the hivemind safely exposes mycroft to the web**
 ______________
 
 I don't care about hackers and privacy, its all in my super safe network, Why not connect to the messagebus directly like the [android passthrough app](https://github.com/MycroftAI/Mycroft-Android) does? is the hivemind still needed?
@@ -105,23 +116,12 @@ can we connect the android app using hivemind?
 - step 2: get the ip address of your *mycroft node* and set the url as `wss://{ip_address}:5678?authorization={encoded}` 
     - TODO this [url]() will generate the encoded url for you
     - decoding [#](https://github.com/JarbasHiveMind/HiveMind-core/blob/dev/jarbas_hive_mind/nodes/master.py#L40) encoding [#](https://github.com/JarbasHiveMind/hivemind_websocket_client/blob/master/hivemind_bus_client/client.py#L102) encoding javascript [#](https://github.com/JarbasHiveMind/HiveMind-js/blob/master/static/js/hivemind.js#L92)
-    - TODO need a flag in hivemind-core to support this (assume all messages are payloads of type "bus") per client (?)
+    - TODO need a flag in hivemind-core to support this (assume all messages are payloads of [type "bus"](https://github.com/JarbasHiveMind/HiveMind-core/wiki/Messages#mycroft-messages)) per client (?)
 - step 3 :x: **NOT YET**!
 
 Does this mean we can turn any mycroft thingy in a hivemind node? we are getting there...
 
 **the hivemind is a protocol, it integrates random stuff with mycroft**
-______________
-
-since there is a local chat node, can we get mycroft on a server and expose it to the public?
-
-Yes! There is a catalan voice assistant built on top the hivemind, you can [test it](https://ona.assistent.cat/) and check [github](https://github.com/assistent-cat/ona)
-
-- step 1: install the [flask chatroom template](https://github.com/JarbasHiveMind/HiveMind-flask-template)
-- step 2: navigate to `http://ip_address:8081`
-- step 3 :tada:
-
-**the hivemind safely exposes mycroft to the web**
 ______________
 
 If you already have an application that interacts with the messagebus how hard is it to make it use the hivemind?
