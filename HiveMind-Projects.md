@@ -15,6 +15,7 @@
   * [Twitch Bridge](#twitch-bridge)
   * [DeltaChat Bridge](#deltachat-bridge)
 - [Minds](#minds)
+  * [LocalHive](#localhive)
   * [NodeRed](#nodered)
 - [FakeCrofts](#fakecrofts)
   * [DuckDuckGo](#nodered)
