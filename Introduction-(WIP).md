@@ -1,5 +1,3 @@
-# Creating a hive
-
 The hivemind can be used to build many things, theres some jargon and lots of stuff potentially going on, let's explore what it can do, and by the end hopefully you will understand what it is
 
 Since the hivemind is focused on mycroft, let's start there
