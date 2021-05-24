@@ -11,6 +11,8 @@ This is the gist of it, you have a voice assistant and it can do things! It has 
 I will refer to this as the *mycroft node* in the other examples
 
 Ok, we installed it but still don't know anything about the hivemind, what does it do?
+
+**the hivemind is a mycroft add-on** 
 ______________
 
 If you are like me and live in the terminal, wouldn't it be nice to just ask a quick question?
