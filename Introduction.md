@@ -7,10 +7,11 @@ The hivemind can be used to build many things, theres some jargon and lots of st
 - [the hivemind authenticates the messagebus](#the-hivemind-authenticates-the-messagebus)
 - [the hivemind safely exposes mycroft to the web](#the-hivemind-safely-exposes-mycroft-to-the-web)
 - [the hivemind isolates the messagebus](#the-hivemind-isolates-the-messagebus)
-- [the hivemind is a protocol, it integrates random stuff with mycroft](#the-hivemind-is-a-protocol--it-integrates-random-stuff-with-mycroft)
+- [the hivemind is a protocol that transparently integrates with mycroft](#the-hivemind-is-a-protocol-that-transparently-integrates-with-mycroft)
 - [the hivemind provides skill isolation](#the-hivemind-provides-skill-isolation)
 - [the hivemind can be used to integrate mycroft with any platform](#the-hivemind-can-be-used-to-integrate-mycroft-with-any-platform)
 - [the hivemind is a set of permissively licensed libraries](#the-hivemind-is-a-set-of-permissively-licensed-libraries)
+
 _____
 
 #### the hivemind is a mycroft add-on
@@ -129,7 +130,7 @@ this is solved by including proper metadata in the bus message.context, you can 
 
 ______________
 
-#### the hivemind is a protocol, it integrates random stuff with mycroft
+#### the hivemind is a protocol that transparently integrates with mycroft
 
 can we connect the android app using hivemind?
 
