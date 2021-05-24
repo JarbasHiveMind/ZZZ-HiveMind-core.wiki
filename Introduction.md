@@ -176,11 +176,17 @@ How many times have you wanted to integrate mycroft with a chat platform? maybe 
 - step 2: go the newly created channel and invite anyone to check it out
 - step 3 :tada: **shared mycroft with friends**
 
-This is all nice and fun, but what about something more useful?
+What about something more useful?
 
 - step 1: install the [mattermost bridge](https://github.com/JarbasHiveMind/HiveMind_mattermost_bridge)
 - step 2: create skills and tell your coworkers how to use them in their workflow
 - step 3 :tada: **mycroft is a productivity tool**
+
+Even if not interested in exposing it to the public there are some private and secure ways to interact with your *mycroft node*
+
+- step 1: install the [deltachat bridge](https://github.com/JarbasHiveMind/HiveMind-deltachat-bridge)
+- step 2: install [ðeltachat](https://delta.chat/en) in your phone
+- step 3 :tada: **control mycroft from your phone**
 
 How can you use the hivemind to integrate with an existing service, maybe it's for costumer support on some platform
 
