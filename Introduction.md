@@ -163,8 +163,13 @@ this can accidentally break other skills and over time get out of sync with mycr
 - step 2: as soon as mycroft loads this skill everything stops workings, [related issue](https://github.com/MycroftAI/mycroft-core/issues/2905)
 - step 3: :x: obviously EVIL
 
-the [LocalHive](https://github.com/JarbasHiveMind/LocalHive) allows loading skills as if they were a hive node, they are completely isolated from each other and can run in their own container/.venv, BONUS: skills with conflicting requirements can coexist **it replaces mycroft-core**
+the [LocalHive](https://github.com/JarbasHiveMind/LocalHive) allows loading skills as if they were a hive node, they are completely isolated from each other and can run in their own container or .venv
 
+NOTES:
+- skills with conflicting requirements can coexist
+- skills can be packaged by package managers
+- :exclamation: **LocalHive replaces mycroft-core**
+- TODO create a native MycroftSkill
 
 ______________
 
