@@ -1,3 +1,24 @@
+## Node Repostories
+
+- [Client Libraries](#client-libraries)
+  * [HiveMind-websocket-client](https://github.com/JarbasHiveMind/hivemind_websocket_client)
+  * [HiveMindJs](https://github.com/JarbasHiveMind/HiveMind-js)
+- [Terminals](#terminals)
+  * [Remote Cli](https://github.com/OpenJarbas/HiveMind-cli)
+  *  [Voice Satellite](https://github.com/OpenJarbas/HiveMind-voice-sat)
+  * [Flask Chatroom](https://github.com/JarbasHiveMind/HiveMind-flask-template)
+  * [Webchat](https://github.com/OpenJarbas/HiveMind-webchat)
+- [Bridges](#bridges)
+  * [Mattermost Bridge](https://github.com/OpenJarbas/HiveMind_mattermost_bridge)
+  * [HackChat Bridge](https://github.com/OpenJarbas/HiveMind-HackChatBridge)
+  * [Twitch Bridge](https://github.com/OpenJarbas/HiveMind-twitch-bridge)
+  *  [DeltaChat Bridge](https://github.com/JarbasHiveMind/HiveMind-deltachat-bridge)
+- [Minds](#minds)
+  * [LocalHive](https://github.com/JarbasHiveMind/LocalHive)
+  * [NodeRed](https://github.com/OpenJarbas/HiveMind-NodeRed)
+- [FakeCrofts](#fakecrofts)
+  * [DuckDuckGo](https://github.com/JarbasHiveMind/Fakecroft-DDG)
+
 WIP - different existing or planned hivemind nodes, most of this does not exist yet!!!
 
 ## LocalHive
