@@ -1,5 +1,20 @@
 The hivemind can be used to build many things, theres some jargon and lots of stuff potentially going on, let's explore what it can do, and by the end hopefully you will understand what it is
 
+- [the hivemind is a mycroft add-on](#the-hivemind-is-a-mycroft-add-on)
+- [the hivemind connects devices](#the-hivemind-connects-devices)
+- [the hivemind decentralizes mycroft-core](#the-hivemind-decentralizes-mycroft-core)
+- [the hivemind encrypts the messagebus](#the-hivemind-encrypts-the-messagebus)
+- [the hivemind authenticates the messagebus](#the-hivemind-authenticates-the-messagebus)
+- [the hivemind safely exposes mycroft to the web](#the-hivemind-safely-exposes-mycroft-to-the-web)
+- [the hivemind isolates the messagebus](#the-hivemind-isolates-the-messagebus)
+- [the hivemind is a protocol, it integrates random stuff with mycroft](#the-hivemind-is-a-protocol--it-integrates-random-stuff-with-mycroft)
+- [the hivemind provides skill isolation](#the-hivemind-provides-skill-isolation)
+- [the hivemind can be used to integrate mycroft with any platform](#the-hivemind-can-be-used-to-integrate-mycroft-with-any-platform)
+- [the hivemind is a set of permissively licensed libraries](#the-hivemind-is-a-set-of-permissively-licensed-libraries)
+_____
+
+#### the hivemind is a mycroft add-on
+
 Since the hivemind is focused on mycroft, let's start there
 
 - step 1: install [mycroft-core](https://github.com/MycroftAI/mycroft-core) / own a [mycroft device](https://www.kickstarter.com/projects/aiforeveryone/mycroft-mark-ii-the-open-voice-assistant) / install a [project shipping mycroft](https://github.com/ChanceNCounter/awesome-mycroft-community#distributions-images-projects-shipping-mycroft)
@@ -12,8 +27,8 @@ I will refer to this as the *mycroft node* in the other examples
 
 Ok, we installed it but still don't know anything about the hivemind, what does it do?
 
-**the hivemind is a mycroft add-on** 
 ______________
+#### the hivemind connects devices
 
 If you are like me and live in the terminal, wouldn't it be nice to just ask a quick question?
 
@@ -24,9 +39,8 @@ If you are like me and live in the terminal, wouldn't it be nice to just ask a q
 isnt this the same thing as the mycroft debug cli but with extra work? 
 
 No! the terminal is running in your laptop and mycroft is in a different room of the house
-
-**the hivemind connects devices** 
 ______________
+#### the hivemind decentralizes mycroft-core
 
 With the hive mind we can create all kinds of thin clients that don't actually run mycroft
 
@@ -37,9 +51,9 @@ With the hive mind we can create all kinds of thin clients that don't actually r
 
 Now you can access the *mycroft node* anywhere in your house, get a microphone in each room!
 
-**the hivemind decentralizes mycroft-core**
-
 ______________
+
+#### the hivemind encrypts the messagebus
 
 I have seen many people host mycroft in the cloud, but the messagebus in unencrypted and doesn't even [support ssl](https://github.com/MycroftAI/mycroft-core/pull/1148), a common solution is to setup nginx and/or [smartgic docker image](https://github.com/smartgic/docker-mycroft)
 
@@ -53,9 +67,9 @@ managing ssl certificates at home can get messy really fast, as part of the [reg
 
 NOTE: currently this `crypto_key` is assumed to be pre shared out of band to ensure a human in the loop, there will be [other options](https://github.com/JarbasHiveMind/poorman_handshake) coming soon
 
-**the hivemind encrypts the messagebus**
-
 ______________
+
+#### the hivemind authenticates the messagebus
 
 the message bus is [a privacy nightmare and should be closed from the outside world](https://github.com/Nhoya/MycroftAI-RCE), anyone can connect to it and capture every single thing going on in "mycroft's nervous system" or inject new commands
 
@@ -78,13 +92,14 @@ with ClientDatabase() as db:
     db.add_client(name, mail, access_key)
 ```
 
-There are plans for [command](https://github.com/JarbasHiveMind/HiveMind-core/issues/16) [line](https://github.com/JarbasHiveMind/HiveMind-core/issues/17) [utils](https://github.com/JarbasHiveMind/HiveMind-core/issues/18) for this registration process, currently you need to run python code or edit the [json_database](https://github.com/HelloChatterbox/json_database) manually
+There are [plans](https://github.com/JarbasHiveMind/HiveMind-core/issues/16) for [command](https://github.com/JarbasHiveMind/HiveMind-core/issues/17) line [utils](https://github.com/JarbasHiveMind/HiveMind-core/issues/18) for this registration process, currently you need to run python code or edit the [json_database](https://github.com/HelloChatterbox/json_database) manually
 
 NOTE: username and email are placeholders and not currently used for anything, username can be used to provide a human readable string but it does not need to be unique and can change in every connection, in the future these may be used to better support keys shared across devices
 
-**the hivemind authenticates the messagebus**
 
 ______________
+
+#### the hivemind safely exposes mycroft to the web
 
 since there is a local chat node, can we get mycroft on a server and expose it to the public?
 
@@ -94,8 +109,10 @@ Yes! There is a catalan voice assistant built on top the hivemind, you can [test
 - step 2: navigate to `http://{ip_address}:8081`
 - step 3 :tada:
 
-**the hivemind safely exposes mycroft to the web**
+
 ______________
+
+#### the hivemind isolates the messagebus
 
 I don't care about hackers and privacy, its all in my super safe network, Why not connect to the messagebus directly like the [android passthrough app](https://github.com/MycroftAI/Mycroft-Android) does? is the hivemind still needed?
 
@@ -108,9 +125,11 @@ When you use the android app you will notice that you get the answers from any q
 
 this is solved by including proper metadata in the bus message.context, you can read more about how mycroft-core routes messages internally in [the wiki](https://github.com/JarbasHiveMind/HiveMind-core/wiki/(mycroft-core)-message-routing). each connected client only receives what it should, not everything
 
-**the hivemind isolates the messagebus**
+
 
 ______________
+
+#### the hivemind is a protocol, it integrates random stuff with mycroft
 
 can we connect the android app using hivemind?
 
@@ -123,8 +142,12 @@ can we connect the android app using hivemind?
 
 Does this mean we can turn any mycroft thingy in a hivemind node? we are getting there...
 
-**the hivemind is a protocol, it integrates random stuff with mycroft**
+
 ______________
+
+#### the hivemind provides skill isolation
+
+
 You have probably ran into bad warnings about installing skills from outside the marketplace, you should pay attention to them!
 
 sometimes the skill is trustworthy, but dangerous
@@ -142,8 +165,10 @@ this can accidentally break other skills and over time get out of sync with mycr
 
 the [LocalHive](https://github.com/JarbasHiveMind/LocalHive) allows loading skills as if they were a hive node, they are completely isolated from each other and can run in their own container/.venv, BONUS: skills with conflicting requirements can coexist **it replaces mycroft-core**
 
-**the hivemind provides skill isolation**
+
 ______________
+
+#### the hivemind can be used to integrate mycroft with any platform
 
 How many times have you wanted to integrate mycroft with a chat platform? maybe just for a quick demo?
 
@@ -164,8 +189,11 @@ How can you use the hivemind to integrate with an existing service, maybe it's f
      - TIP: add a greeting and help command
 - step 3 :tada: **mycroft is a chatbot**
 
-**the hivemind can be used to integrate mycroft with any platform**
+
 _____
+
+
+#### the hivemind is a set of permissively licensed libraries
 
 If you already have an application that interacts with the messagebus how hard is it to make it use the hivemind?
 
@@ -173,7 +201,6 @@ If you already have an application that interacts with the messagebus how hard i
 - step 2: hope there arent any bugs
 - step 3 :tada:
 
-**the hivemind is a set of permissively licensed libraries**
 ______________
 
 
