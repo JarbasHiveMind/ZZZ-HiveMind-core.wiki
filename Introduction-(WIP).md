@@ -39,6 +39,22 @@ Now you can access the *mycroft node* anywhere in your house, get a microphone i
 
 ______________
 
+I have seen many people host mycroft in the cloud, but the messagebus in unencrypted and doesn't even [support ssl](https://github.com/MycroftAI/mycroft-core/pull/1148), a common solution is to setup nginx and/or [smartgic docker image](https://github.com/smartgic/docker-mycroft)
+
+hivemind supports ssl connections, and will even auto generate self signed certificates, however self signed certificates are [unsafe](https://en.wikipedia.org/wiki/Man-in-the-middle_attack)
+
+managing ssl certificates at home can get messy really fast, as part of the [registration process](https://github.com/JarbasHiveMind/HiveMind-core/blob/dev/examples/add_keys.py) you can set an optional  `crypto_key` (must be 16 chars in lenght) and the hivemind will [AES encrypt](https://github.com/JarbasHiveMind/HiveMind-core/blob/dev/jarbas_hive_mind/utils/__init__.py#L137) every payload. This makes ssl essentially optional
+
+- step 1: install the [local webchat](https://github.com/JarbasHiveMind/HiveMind-webchat)
+- step 2: open `http://{ip_address}:9090` in your browser
+- step 3: :tada:
+
+NOTE: currently this `crypto_key` is assumed to be pre shared out of band to ensure a human in the loop, there will be [other options](https://github.com/JarbasHiveMind/poorman_handshake) coming soon
+
+**the hivemind encrypts the messagebus**
+
+______________
+
 the message bus is [a privacy nightmare and should be closed from the outside world](https://github.com/Nhoya/MycroftAI-RCE), anyone can connect to it and capture every single thing going on in "mycroft's nervous system" or inject new commands
 
 - step 1: install [ovos_utils](https://github.com/OpenVoiceOS/ovos_utils) on your *mycroft node* (or get it's ip address)
@@ -65,22 +81,6 @@ There are plans for [command](https://github.com/JarbasHiveMind/HiveMind-core/is
 NOTE: username and email are placeholders and not currently used for anything, username can be used to provide a human readable string but it does not need to be unique and can change in every connection, in the future these may be used to better support keys shared across devices
 
 **the hivemind authenticates the messagebus**
-
-______________
-
-I have seen many people host mycroft in the cloud, but the messagebus in unencrypted and doesn't even support ssl, a common solution is to setup nginx
-
-hivemind supports ssl connections, and will even auto generate self signed certificates, however self signed certificates are [unsafe](https://en.wikipedia.org/wiki/Man-in-the-middle_attack)
-
-managing ssl certificates at home can get messy really fast, as part of the [registration process](https://github.com/JarbasHiveMind/HiveMind-core/blob/dev/examples/add_keys.py) you can set an optional  `crypto_key` (must be 16 chars in lenght) and the hivemind will [AES encrypt](https://github.com/JarbasHiveMind/HiveMind-core/blob/dev/jarbas_hive_mind/utils/__init__.py#L137) every payload. This makes ssl essentially optional
-
-- step 1: install the [local webchat](https://github.com/JarbasHiveMind/HiveMind-webchat)
-- step 2: open `http://{ip_address}:9090` in your browser
-- step 3: :tada:
-
-NOTE: currently this `crypto_key` is assumed to be pre shared out of band to ensure a human in the loop, there will be [other options](https://github.com/JarbasHiveMind/poorman_handshake) coming soon
-
-**the hivemind encrypts the messagebus**
 
 ______________
 
