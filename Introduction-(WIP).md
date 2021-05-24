@@ -124,31 +124,24 @@ Does this mean we can turn any mycroft thingy in a hivemind node? we are getting
 **the hivemind is a protocol, it integrates random stuff with mycroft**
 ______________
 
-How many times have you wanted to integrate mycroft with a chat platform?
+How many times have you wanted to integrate mycroft with a chat platform? maybe just for a quick demo?
 
 - step 1: install the [hackchat bridge](https://github.com/JarbasHiveMind/HiveMind-HackChatBridge)
 - step 2: go the newly created channel and invite anyone to check it out
-- step 3 :tada:
-
-**the hivemind turns mycroft into a chatbot**
-_____
+- step 3 :tada: **shared mycroft with friends**
 
 This is all nice and fun, but what about something more useful?
 
 - step 1: install the [mattermost bridge](https://github.com/JarbasHiveMind/HiveMind_mattermost_bridge)
 - step 2: create skills and tell your coworkers how to use them in their workflow
-- step 3 :tada:
-
-**the hivemind turns mycroft into a productivity tool**
-
-____
+- step 3 :tada: **mycroft is a productivity tool**
 
 How can you use the hivemind to integrate with an existing service, maybe it's for costumer support on some platform
 
 - step 1: install the [twitch bridge](https://github.com/JarbasHiveMind/HiveMind-twitch-bridge) 
 - step 2: create skills to provide support to your users
      - TIP: add a greeting and help command
-- step 3 :tada:
+- step 3 :tada: **mycroft is a chatbot**
 
 **the hivemind can be used to integrate mycroft with any platform**
 _____
