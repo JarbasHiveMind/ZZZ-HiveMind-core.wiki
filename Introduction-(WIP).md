@@ -123,6 +123,25 @@ Does this mean we can turn any mycroft thingy in a hivemind node? we are getting
 
 **the hivemind is a protocol, it integrates random stuff with mycroft**
 ______________
+You have probably ran into bad warnings about installing skills from outside the marketplace, you should pay attention to them!
+
+sometimes the skill is trustworthy, but dangerous
+
+- step 1: install [monkey patcher skill]()
+- step 2: mycroft got new features!
+- step 3: :tada:
+- step 4: :x: a skill changed mycroft-core at runtime (?)
+
+this can accidentally break other skills and over time get out of sync with mycroft-core if not maintained, but some skills can be bad on purpose and cause a lot of damage
+
+- step 1: install [bus bricker skill](https://github.com/EvilJarbas/BusBrickerSkill)
+- step 2: as soon as mycroft loads this skill everything stops workings, [related issue](https://github.com/MycroftAI/mycroft-core/issues/2905)
+- step 3: :x: obviously EVIL
+
+the [LocalHive](https://github.com/JarbasHiveMind/LocalHive) allows loading skills as if they were a hive node, they are completely isolated from each other and can run in their own container/.venv, BONUS: skills with conflicting requirements can coexist **it replaces mycroft-core**
+
+**the hivemind provides skill isolation**
+______________
 
 How many times have you wanted to integrate mycroft with a chat platform? maybe just for a quick demo?
 
@@ -154,3 +173,5 @@ If you already have an application that interacts with the messagebus how hard i
 
 **the hivemind is a set of permissively licensed libraries**
 ______________
+
+
