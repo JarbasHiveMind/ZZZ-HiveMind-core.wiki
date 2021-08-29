@@ -1,5 +1,4 @@
 * [The HiveMind Wiki](https://github.com/JarbasHiveMind/HiveMind-core/wiki#the-hivemind-wiki)
-  - [Getting started](https://github.com/JarbasHiveMind/HiveMind-core/wiki#getting-started)
 * [Introduction](https://github.com/JarbasHiveMind/HiveMind-core/wiki/Introduction)
 * [Terminology](https://github.com/JarbasHiveMind/HiveMind-core/wiki/Terminology)
 * [HiveMind Messages](https://github.com/JarbasHiveMind/HiveMind-core/wiki/Hive-Messages)
