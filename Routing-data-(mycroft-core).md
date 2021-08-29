@@ -69,3 +69,11 @@ A missing `destination` or if the `destination` is set to `None` is interpreted 
 - `get_response` support is limited, the context is lost :warning: 
 - audio backends do not usually account for context at all :warning: 
 - [HolmesV](https://github.com/HelloChatterbox/HolmesV) ensures `skill_id` is always present in the message.context, mycroft-core does not  :warning:
+
+## Hivemind
+
+The mycroft-bus is considered an internal and private websocket for the Hivemind, clients do not connect directly to it.
+
+A Hivemind Master will inject its own context about the originating clients,  only responses to the client message will be forwarded, this provides client isolation. 
+
+A Hivemind Master will filter incoming and outgoing messages per client, the permissions model of the hivemind is extensive (or will be, it's WIP!) eg, it might refuse utterances based on the intent, mycroft-core will never even see them
