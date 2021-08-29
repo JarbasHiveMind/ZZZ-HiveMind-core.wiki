@@ -69,7 +69,7 @@ A missing `destination` or if the `destination` is set to `None` is interpreted 
 
 ## Hivemind
 
-The mycroft-bus is considered an internal and private websocket for the Hivemind, clients do not connect directly to it.
+The mycroft-bus is considered an internal and private websocket for [minds](https://github.com/JarbasHiveMind/HiveMind-core/wiki/Terminology), clients do not connect directly to it.
 
 A Hivemind Master will inject its own context about the originating clients,  only responses to the client message will be forwarded, this provides client isolation. 
 
