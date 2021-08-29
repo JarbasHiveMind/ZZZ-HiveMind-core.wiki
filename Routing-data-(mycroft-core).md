@@ -68,4 +68,4 @@ A missing `destination` or if the `destination` is set to `None` is interpreted 
 - skills sending their own messages might not respect this :warning: 
 - `get_response` support is limited, the context is lost :warning: 
 - audio backends do not usually account for context at all :warning: 
-
+- [HolmesV](https://github.com/HelloChatterbox/HolmesV) ensures `skill_id` is always present in the message.context, mycroft-core does not  :warning:
