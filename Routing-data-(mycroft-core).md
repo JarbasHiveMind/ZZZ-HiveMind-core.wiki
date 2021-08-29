@@ -1,15 +1,52 @@
 # Mycroft-core Message Routing
 
-see the original PR https://github.com/MycroftAI/mycroft-core/pull/2461
-
-this page is WIP and copy pasted from there
+this page is WIP, original PR https://github.com/MycroftAI/mycroft-core/pull/2461
 
 This info applies to mycroft-core, hivemind depends on it and originated the PR, but this functionality is not part of the hivemind itself
 
 _______________________________________
 
+# Message
+
+A Mycroft message consists of a json payload, it contains a `type` , some `data` and a `context`. 
+
+The `context` is considered to be metadata and might be changed at any time in transit, the `context` can contain anything depending on where the message came from, and often is completely empty. 
+
+You can think of the message `context` as a sort of session data for a individual interaction, in general messages down the chain keep the `context` from the original message, most listeners (eg, skills) will only care about `type` and `data`. 
+
 # Targeting Theory
 
+mycroft-core uses the message `context` to add metadata about the messages themselves, where do they come from and what are they intended for.
+
+the `Message` object provides the following methods:
+
+- `message.forward` method, keeps previous context.
+	- message continues going to same `destination`
+- `message.reply` method swaps `"source"` with `"destination"`
+	- message goes back to `source`
+
+The context `destination` parameter in the original message can be set to a list with any number of intended targets:
+
+```python
+bus.emit(Message('recognizer_loop:utterance', data, 
+				 context={'destination': ['audio', 'kde'],
+						  'source': "remote_service"))
+```
+
+## Sources
+
+mycroft-core injects the context when it emits an utterance, this can be either typed in the `mycroft-cli-client` or spoken via mycroft STT service
+
+STT will identify itself as `audio`
+
+mycroft-cli-client will identify itself as `debug_cli`
+
+
+## Destinations
+
+Output capable services are the cli and the TTS
+
+The command line is a debug tool, it will ignore the `destination`
 
 TTS checks the message context if it's the intended target for the message and will only speak in the following conditions:
 
@@ -19,28 +56,16 @@ TTS checks the message context if it's the intended target for the message and w
 
 The idea is that for example when the android app is used to access Mycroft the device at home shouldn't start to speak.
 
-The context `destination` parameter in the original message can be set to list with any number of intended targets:
-
-```python
-bus.emit(Message('recognizer_loop:utterance', data, 
-				 context={'destination': ['audio', 'kde'],
-						  'source': "remote_service"))
-```
+TTS will be executed when `"audio"` or `"debug_cli"` are the `destination`
 
 A missing `destination` or if the `destination` is set to `None` is interpreted as a multicast and should trigger all output capable processes (be it the mycroft-audio process, a web-interface, the KDE plasmoid or maybe the android app)
 
-## Messages
 
-- `message.forward` method, keeps previous context.
-	- message continues going to same `destination`
-- `message.reply` method swaps `"source"` with `"destination"`
-	- message goes back to `source`
+## Skills
 
-### Inside mycroft-core
-
-- stt / cli will use `"audio"` or `"debug_cli"` as `source`
-- intent service will `.reply` to utterance message
+- intent service will `.reply` to the original utterance message
 - all skill/intent service messages are `.forward` (from previous intent service `.reply`)
-- cli is for debug, will print all utterances
-- audio will check if `"audio"` or `"debug_cli"` is the `destination`
+- skills sending their own messages might not respect this :warning: 
+- `get_response` support is limited, the context is lost :warning: 
+- audio backends do not usually account for context at all :warning: 
 
