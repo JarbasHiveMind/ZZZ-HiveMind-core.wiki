@@ -1,4 +1,10 @@
-# Mycroft Messages
+# Mind Messages
+
+The mycroft-bus is considered an internal and private websocket for [minds](https://github.com/JarbasHiveMind/HiveMind-core/wiki/Terminology), clients do not connect directly to it.
+
+A Hivemind Master will inject its own context about the originating clients,  only responses to the client message will be forwarded, this provides client isolation. 
+
+A Hivemind Master will filter incoming and outgoing messages per client, the permissions model of the hivemind is extensive (or will be, it's WIP!) eg, it might refuse utterances based on the intent, mycroft-core will never even see them
 
 This info applies to mycroft-core, Hivemind depends on it and originated the PR, but this functionality is not part of the hivemind itself
 
@@ -8,7 +14,6 @@ From the POV of the Hivemind you can replace mycroft-core with anything as long 
   * [Targeting Theory](#targeting-theory)
   * [Sources](#sources)
   * [Destinations](#destinations)
-  * [Hivemind](#hivemind)
   * [Skills](#skills)
 
 ## Message
@@ -66,14 +71,6 @@ The idea is that for example when the android app is used to access Mycroft the 
 TTS will be executed when `"audio"` or `"debug_cli"` are the `destination`
 
 A missing `destination` or if the `destination` is set to `None` is interpreted as a multicast and should trigger all output capable processes (be it the mycroft-audio process, a web-interface, the KDE plasmoid or maybe the android app)
-
-## Hivemind
-
-The mycroft-bus is considered an internal and private websocket for [minds](https://github.com/JarbasHiveMind/HiveMind-core/wiki/Terminology), clients do not connect directly to it.
-
-A Hivemind Master will inject its own context about the originating clients,  only responses to the client message will be forwarded, this provides client isolation. 
-
-A Hivemind Master will filter incoming and outgoing messages per client, the permissions model of the hivemind is extensive (or will be, it's WIP!) eg, it might refuse utterances based on the intent, mycroft-core will never even see them
 
 ## Skills
 
