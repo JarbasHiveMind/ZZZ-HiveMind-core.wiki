@@ -1,8 +1,8 @@
 The mycroft-bus is considered an internal and private websocket for [minds](https://github.com/JarbasHiveMind/HiveMind-core/wiki/Terminology), clients do not connect directly to it.
 
-A Hivemind Master will inject its own context about the originating clients,  only responses to the client message will be forwarded, this provides client isolation. 
+A [mind](https://github.com/JarbasHiveMind/HiveMind-core/wiki/Terminology) will inject its own context about the originating clients,  only responses to the client message will be forwarded, this provides client isolation. 
 
-A Hivemind Master will filter incoming and outgoing messages per client, the permissions model of the hivemind is extensive (or will be, it's WIP!) eg, it might refuse utterances based on the intent, mycroft-core will never even see them
+A [mind](https://github.com/JarbasHiveMind/HiveMind-core/wiki/Terminology) will filter incoming and outgoing messages per client, the permissions model of the hivemind is extensive (or will be, it's WIP!) eg, it might refuse utterances based on the intent, mycroft-core will never even see them
 
 This info applies to mycroft-core, Hivemind depends on it and originated the PR, but this functionality is not part of the hivemind itself
 
