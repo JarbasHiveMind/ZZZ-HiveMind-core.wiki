@@ -9,6 +9,5 @@
    - [Theory](https://github.com/JarbasHiveMind/HiveMind-core/wiki/Mycroft-Messages#targeting-theory)
    - [Skills](https://github.com/JarbasHiveMind/HiveMind-core/wiki/Mycroft-Messages#skills)
 * [Repositories](https://github.com/JarbasHiveMind/HiveMind-core/wiki/Nodes)
-   - [Nodes](https://github.com/JarbasHiveMind/HiveMind-core/wiki/Nodes#node-repostories)
    - [LocalHive](https://github.com/JarbasHiveMind/HiveMind-core/wiki/Nodes#localhive)
 * [Nested Hives](https://github.com/JarbasHiveMind/HiveMind-core/wiki/Nested-Hives)
