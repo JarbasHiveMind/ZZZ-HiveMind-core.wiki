@@ -1,12 +1,17 @@
-# Mycroft-core Message Routing
+# Mycroft Messages
 
-this page is WIP, original PR https://github.com/MycroftAI/mycroft-core/pull/2461
+This info applies to mycroft-core, Hivemind depends on it and originated the PR, but this functionality is not part of the hivemind itself
 
-This info applies to mycroft-core, hivemind depends on it and originated the PR, but this functionality is not part of the hivemind itself
+From the POV of the Hivemind you can replace mycroft-core with anything as long as you respect the mechanisms below
 
-_______________________________________
+  * [Message](#message)
+  * [Targeting Theory](#targeting-theory)
+  * [Sources](#sources)
+  * [Destinations](#destinations)
+  * [Hivemind](#hivemind)
+  * [Skills](#skills)
 
-# Message
+## Message
 
 A Mycroft message consists of a json payload, it contains a `type` , some `data` and a `context`. 
 
@@ -14,7 +19,7 @@ The `context` is considered to be metadata and might be changed at any time in t
 
 You can think of the message `context` as a sort of session data for a individual interaction, in general messages down the chain keep the `context` from the original message, most listeners (eg, skills) will only care about `type` and `data`. 
 
-# Targeting Theory
+## Targeting Theory
 
 mycroft-core uses the message `context` to add metadata about the messages themselves, where do they come from and what are they intended for.
 
@@ -32,6 +37,8 @@ bus.emit(Message('recognizer_loop:utterance', data,
 				 context={'destination': ['audio', 'kde'],
 						  'source': "remote_service"))
 ```
+
+original PR https://github.com/MycroftAI/mycroft-core/pull/2461
 
 ## Sources
 
@@ -60,6 +67,13 @@ TTS will be executed when `"audio"` or `"debug_cli"` are the `destination`
 
 A missing `destination` or if the `destination` is set to `None` is interpreted as a multicast and should trigger all output capable processes (be it the mycroft-audio process, a web-interface, the KDE plasmoid or maybe the android app)
 
+## Hivemind
+
+The mycroft-bus is considered an internal and private websocket for the Hivemind, clients do not connect directly to it.
+
+A Hivemind Master will inject its own context about the originating clients,  only responses to the client message will be forwarded, this provides client isolation. 
+
+A Hivemind Master will filter incoming and outgoing messages per client, the permissions model of the hivemind is extensive (or will be, it's WIP!) eg, it might refuse utterances based on the intent, mycroft-core will never even see them
 
 ## Skills
 
@@ -70,10 +84,3 @@ A missing `destination` or if the `destination` is set to `None` is interpreted 
 - audio backends do not usually account for context at all :warning: 
 - [HolmesV](https://github.com/HelloChatterbox/HolmesV) ensures `skill_id` is always present in the message.context, mycroft-core does not  :warning:
 
-## Hivemind
-
-The mycroft-bus is considered an internal and private websocket for the Hivemind, clients do not connect directly to it.
-
-A Hivemind Master will inject its own context about the originating clients,  only responses to the client message will be forwarded, this provides client isolation. 
-
-A Hivemind Master will filter incoming and outgoing messages per client, the permissions model of the hivemind is extensive (or will be, it's WIP!) eg, it might refuse utterances based on the intent, mycroft-core will never even see them
