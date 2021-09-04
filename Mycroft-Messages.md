@@ -77,5 +77,6 @@ A missing `destination` or if the `destination` is set to `None` is interpreted 
 - `converse` support is limited, the context is lost :warning: 
 - skills sending their own messages might not respect this :warning: 
 - mycroft-core audio backends do not account for context at all :warning: :skull: but [HolmesV does!](https://github.com/HelloChatterbox/HolmesV/commit/80ce1a4cb294a6943f067246c4c4e71da7bc6326)
+- mycroft-core can not load more than one language at a time :warning: but [HolmesV can!](https://github.com/HelloChatterbox/HolmesV/commit/b9abbcdc1d1efe869aeab9dcb1acb3c4b62d7d83), this is relevant to the hivemind because each node can be in a different language
 - [HolmesV](https://github.com/HelloChatterbox/HolmesV) ensures `skill_id` is always present in the message.context, mycroft-core does not  :warning:
 - in the context of the Hivemind skills might keep a shared state between clients, eg. a client may enable [parrot mode](https://github.com/JarbasSkills/skill-parrot) for everyone  :warning: :skull: 
