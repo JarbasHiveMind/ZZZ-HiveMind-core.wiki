@@ -6,7 +6,7 @@ A mind will filter incoming and outgoing messages per client, the permissions mo
 
 This info applies to mycroft-core, Hivemind depends on it and originated the PR, but this functionality is not part of the hivemind itself
 
-From the POV of the Hivemind you can replace mycroft-core with anything as long as you respect the mechanisms below
+From the POV of the Hivemind you can [replace mycroft-core with anything](https://github.com/JarbasHiveMind/Fakecroft-DDG) as long as you respect the mechanisms below
 
   * [Message](#message)
   * [Targeting Theory](#targeting-theory)
