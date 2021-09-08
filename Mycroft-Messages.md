@@ -74,9 +74,9 @@ A missing `destination` or if the `destination` is set to `None` is interpreted 
 
 - intent service will `.reply` to the original utterance message
 - all skill/intent service messages are `.forward` (from previous intent service `.reply`)
-- `converse` support is limited, the context is lost :warning: 
 - skills sending their own messages might not respect this :warning: 
-- mycroft-core audio backends do not account for context at all :warning: :skull: but [HolmesV does!](https://github.com/HelloChatterbox/HolmesV/commit/80ce1a4cb294a6943f067246c4c4e71da7bc6326)
-- mycroft-core can not load more than one language at a time :warning: but [HolmesV can!](https://github.com/HelloChatterbox/HolmesV/commit/b9abbcdc1d1efe869aeab9dcb1acb3c4b62d7d83), this is relevant to the hivemind because each node can be in a different language
-- [HolmesV](https://github.com/HelloChatterbox/HolmesV) ensures `skill_id` is always present in the message.context, mycroft-core does not  :warning:
+- mycroft-core audio backends do not account for context at all :warning: :skull: but [HolmesV does!](https://github.com/HelloChatterbox/HolmesV/commit/d9f567a6b09b86e6e2d75ed19843c6bc9773ad12)
+- mycroft-core can not load more than one language at a time :warning: but [HolmesV can!](https://github.com/HelloChatterbox/HolmesV/commit/4f94d679e25110b8f78b00503219f5aaca7e05fe), this is relevant to the hivemind because each node can be in a different language
+- [HolmesV](https://github.com/HelloChatterbox/HolmesV/commit/95943ba2f1195761ed321faf0667fcfcc7911eeb) ensures `skill_id` is always present in the message.context, mycroft-core does not  :warning:
 - in the context of the Hivemind skills might keep a shared state between clients, eg. a client may enable [parrot mode](https://github.com/JarbasSkills/skill-parrot) for everyone  :warning: :skull: 
+- `converse` support is limited, the context is lost :warning: [HolmesV](https://github.com/HelloChatterbox/HolmesV/commit/95943ba2f1195761ed321faf0667fcfcc7911eeb#diff-0d891356bfaa5c316f1565e9f4e3da6e193d8878c4a23bb1853c7c4f019c4581R511) has slightly better support
