@@ -78,5 +78,6 @@ A missing `destination` or if the `destination` is set to `None` is interpreted 
 - mycroft-core audio backends do not account for context at all :warning: :skull: but [HolmesV does!](https://github.com/HelloChatterbox/HolmesV/commit/d9f567a6b09b86e6e2d75ed19843c6bc9773ad12)
 - mycroft-core can not load more than one language at a time :warning: but [HolmesV can!](https://github.com/HelloChatterbox/HolmesV/commit/4f94d679e25110b8f78b00503219f5aaca7e05fe), this is relevant to the hivemind because each node can be in a different language
 - [HolmesV ensures](https://github.com/HelloChatterbox/HolmesV/commit/95943ba2f1195761ed321faf0667fcfcc7911eeb) `skill_id` is always present in the message.context, mycroft-core does not  :warning:
+- `converse`/`get_response` support is limited, the context is lost :warning: [HolmesV is working on it](https://github.com/HelloChatterbox/HolmesV/commit/95943ba2f1195761ed321faf0667fcfcc7911eeb#diff-0d891356bfaa5c316f1565e9f4e3da6e193d8878c4a23bb1853c7c4f019c4581R511)
 - in the context of the Hivemind skills might keep a shared state between clients, eg. a client may enable [parrot mode](https://github.com/JarbasSkills/skill-parrot) for everyone  :warning: :skull: 
-- `converse` support is limited, the context is lost :warning: [HolmesV supports](https://github.com/HelloChatterbox/HolmesV/commit/95943ba2f1195761ed321faf0667fcfcc7911eeb#diff-0d891356bfaa5c316f1565e9f4e3da6e193d8878c4a23bb1853c7c4f019c4581R511) it slightly better
+- scheduled events support is limited, the context is lost :warning:
